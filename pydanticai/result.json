@@ -1,0 +1,144 @@
+[
+    {
+        "parts": [
+            {
+                "content": "Use the `roulette_wheel` function to see if the customer has won based on the number they provide.",
+                "timestamp": "2026-03-12T07:48:17.855485Z",
+                "dynamic_ref": null,
+                "part_kind": "system-prompt"
+            },
+            {
+                "content": "Put my money on square eighteen",
+                "timestamp": "2026-03-12T07:48:17.855501Z",
+                "part_kind": "user-prompt"
+            }
+        ],
+        "timestamp": "2026-03-12T07:48:17.855819Z",
+        "instructions": null,
+        "kind": "request",
+        "run_id": "5da32cb6-bd01-4f23-a167-36b483099183",
+        "metadata": null
+    },
+    {
+        "parts": [
+            {
+                "content": "The user says \\"Put my money on square eighteen\\". We need to use roulette_wheel function to see if the customer has won based on the number they provide. The number is 18. So we call roulette_wheel with square: 18. Then we need to respond with final_result containing response: true or false based on function output. Let\'s call roulette_wheel.",
+                "id": null,
+                "signature": null,
+                "provider_name": null,
+                "provider_details": null,
+                "part_kind": "thinking"
+            },
+            {
+                "tool_name": "roulette_wheel",
+                "args": "{\\"square\\":18}",
+                "tool_call_id": "fc_08cc274f-f441-4b5a-a495-25852bc8e106",
+                "id": null,
+                "provider_name": null,
+                "provider_details": null,
+                "part_kind": "tool-call"
+            }
+        ],
+        "usage": {
+            "input_tokens": 188,
+            "cache_write_tokens": 0,
+            "cache_read_tokens": 0,
+            "output_tokens": 106,
+            "input_audio_tokens": 0,
+            "cache_audio_read_tokens": 0,
+            "output_audio_tokens": 0,
+            "details": {}
+        },
+        "model_name": "openai/gpt-oss-120b",
+        "timestamp": "2026-03-12T07:48:18.651462Z",
+        "kind": "response",
+        "provider_name": "groq",
+        "provider_url": "https://api.groq.com",
+        "provider_details": {
+            "finish_reason": "tool_calls",
+            "timestamp": "2026-03-12T07:48:18Z"
+        },
+        "provider_response_id": "chatcmpl-4ae17c57-e1f2-412d-91f0-88d8c1f14c18",
+        "finish_reason": "tool_call",
+        "run_id": "5da32cb6-bd01-4f23-a167-36b483099183",
+        "metadata": null
+    },
+    {
+        "parts": [
+            {
+                "tool_name": "roulette_wheel",
+                "content": "winner",
+                "tool_call_id": "fc_08cc274f-f441-4b5a-a495-25852bc8e106",
+                "metadata": null,
+                "timestamp": "2026-03-12T07:48:18.652805Z",
+                "part_kind": "tool-return"
+            }
+        ],
+        "timestamp": "2026-03-12T07:48:18.653277Z",
+        "instructions": null,
+        "kind": "request",
+        "run_id": "5da32cb6-bd01-4f23-a167-36b483099183",
+        "metadata": null
+    },
+    {
+        "parts": [
+            {
+                "content": "We called roulette_wheel with square 18, got response \\"winner\\". So we need to output final result with response true (since winner). Use final_result function.",
+                "id": null,
+                "signature": null,
+                "provider_name": null,
+                "provider_details": null,
+                "part_kind": "thinking"
+            },
+            {
+                "tool_name": "final_result",
+                "args": "{\\"response\\":true}",
+                "tool_call_id": "fc_0867293f-20c3-4a2c-9e9a-af61cd0de465",
+                "id": null,
+                "provider_name": null,
+                "provider_details": null,
+                "part_kind": "tool-call"
+            }
+        ],
+        "usage": {
+            "input_tokens": 217,
+            "cache_write_tokens": 0,
+            "cache_read_tokens": 0,
+            "output_tokens": 57,
+            "input_audio_tokens": 0,
+            "cache_audio_read_tokens": 0,
+            "output_audio_tokens": 0,
+            "details": {}
+        },
+        "model_name": "openai/gpt-oss-120b",
+        "timestamp": "2026-03-12T07:48:19.048220Z",
+        "kind": "response",
+        "provider_name": "groq",
+        "provider_url": "https://api.groq.com",
+        "provider_details": {
+            "finish_reason": "tool_calls",
+            "timestamp": "2026-03-12T07:48:18Z"
+        },
+        "provider_response_id": "chatcmpl-83d8d616-6888-401d-b25d-6d0ec51a23c6",
+        "finish_reason": "tool_call",
+        "run_id": "5da32cb6-bd01-4f23-a167-36b483099183",
+        "metadata": null
+    },
+    {
+        "parts": [
+            {
+                "tool_name": "final_result",
+                "content": "Final result processed.",
+                "tool_call_id": "fc_0867293f-20c3-4a2c-9e9a-af61cd0de465",
+                "metadata": null,
+                "timestamp": "2026-03-12T07:48:19.048796Z",
+                "part_kind": "tool-return"
+            }
+        ],
+        "timestamp": "2026-03-12T07:48:19.048817Z",
+        "instructions": null,
+        "kind": "request",
+        "run_id": "5da32cb6-bd01-4f23-a167-36b483099183",
+        "metadata": null
+    }
+]

@@ -1,0 +1,121 @@
+(OAN-ai-api) kelvin@Kelvin-ROG:/mnt/a/Projects_COSS/AgenticAI_Learning_Series$ python3 pydanticai/pydanticAgents.py
+Checking square 18 against winning number 18
+============================================================
+[result]              AgentRunResult(output=True)
+[result.output]       True
+
+[result.usage()]
+  input_tokens:       453
+  output_tokens:      162
+  total_tokens:       615
+  details:            RunUsage(input_tokens=453, output_tokens=162, requests=3, tool_calls=1)
+
+[result.all_messages()]  (7 messages)
+
+  -- Message 0 (ModelRequest) --
+    Part 0 [SystemPromptPart]:
+      content: Use the `roulette_wheel` function to see if the customer has won based on the number they provide.
+    Part 1 [UserPromptPart]:
+      content: Put my money on square eighteen
+
+  -- Message 1 (ModelResponse) --
+    Part 0 [ThinkingPart]:
+      content: User says: "Put my money on square eighteen". The system: The developer says: Use the roulette_wheel function to see if the customer has won based on the number they provide. So we need to call roulet...
+    Part 1 [ToolCallPart]:
+      tool_name:    roulette_wheel
+      args:         {"square":18}
+      tool_call_id: fc_3ddabb2b-55d0-4099-85e4-c2119bc2d9fa
+
+  -- Message 2 (ModelRequest) --
+    Part 0 [ToolReturnPart]:
+      tool_name:    roulette_wheel
+      content:      winner
+      tool_call_id: fc_3ddabb2b-55d0-4099-85e4-c2119bc2d9fa
+
+  -- Message 3 (ModelResponse) --
+    Part 0 [ToolCallPart]:
+      tool_name:    json
+      args:         {'response': True}
+      tool_call_id: pyd_ai_f5cc10dfe5a1423c8be739491453869b
+
+  -- Message 4 (ModelRequest) --
+    Part 0 [RetryPromptPart]:
+      RetryPromptPart(content="Unknown tool name: 'json'. Available tools: 'final_result', 'roulette_wheel'", tool_name='json', tool_call_id='pyd_ai_f5cc10dfe5a1423c8be739491453869b', timestamp=datetime.datetime(2026, 3, 12, 7, 12, 24, 633307, tzinfo=datetime.timezone.utc))
+
+  -- Message 5 (ModelResponse) --
+    Part 0 [ThinkingPart]:
+      content: We need to respond with final_result, not json. We got winner result true. The tool returned "winner". That probably means it's a winner. So we should call final_result with response true.
+    Part 1 [ToolCallPart]:
+      tool_name:    final_result
+      args:         {"response":true}
+      tool_call_id: fc_d7fe0218-c67a-4d36-9fe1-c20a87c4e809
+
+  -- Message 6 (ModelRequest) --
+    Part 0 [ToolReturnPart]:
+      tool_name:    final_result
+      content:      Final result processed.
+      tool_call_id: fc_d7fe0218-c67a-4d36-9fe1-c20a87c4e809
+
+[result.all_messages_json()] (raw JSON snippet)
+[
+  {
+    "parts": [
+      {
+        "content": "Use the `roulette_wheel` function to see if the customer has won based on the number they provide.",
+        "timestamp": "2026-03-12T07:12:23.937084Z",
+        "dynamic_ref": null,
+        "part_kind": "system-prompt"
+      },
+      {
+        "content": "Put my money on square eighteen",
+        "timestamp": "2026-03-12T07:12:23.937092Z",
+        "part_kind": "user-prompt"
+      }
+    ],
+    "timestamp": "2026-03-12T07:12:23.937240Z",
+    "instructions": null,
+    "kind": "request",
+    "run_id": "cab608dc-31ad-4521-a3dd-881c62c4da5d",
+    "metadata": null
+  },
+  {
+    "parts": [
+      {
+        "content": "User says: \"Put my money on square eighteen\". The system: The developer says: Use the roulette_wheel function to see if the customer has won based on the number they provide. So we need to call roulette_wheel with square: 18. Then return final_result with response boolean indicating if they won. Let's do function call.",
+        "id": null,
+        "signature": null,
+        "provider_name": null,
+        "provider_details": null,
+        "part_kind": "thinking"
+      },
+      {
+        "tool_name": "roulette_wheel",
+        "args": "{\"square\":18}",
+        "tool_call_id": "fc_3ddabb2b-55d0-4099-85e4-c2119bc2d9fa",
+        "id": null,
+        "provider_name": null,
+        "provider_details": null,
+        "part_kind": "tool-call"
+      }
+    ],
+    "usage": {
+      "input_tokens": 188,
+      "cache_write_tokens": 0,
+      "cache_read_tokens": 0,
+      "output_tokens": 99,
+      "input_audio_tokens": 0,
+      "cache_audio_read_tokens": 0,
+      "output_audio_tokens": 0,
+      "details": {}
+    },
+    "model_name": "openai/gpt-oss-120b",
+    "timestamp": "2026-03-12T07:12:24.376215Z",
+    "kind": "response",
+    "provider_name": "groq",
+    "provider_url": "https://api.groq.com",
+    "provider_details": {
+      "finish_reason": "tool_calls",
+      "timestamp": "2026-03-12T07:12:24Z"
+    },
+    "provider_respons
+============================================================
