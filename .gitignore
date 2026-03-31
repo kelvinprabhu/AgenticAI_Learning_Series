@@ -1,4 +1,4 @@
 pydanticai/.logfire 
 .env
 .env.local
-pydanticai/.envpydanticai/.env
+pydanticai/.env
